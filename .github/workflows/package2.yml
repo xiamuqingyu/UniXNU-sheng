@@ -1,4 +1,4 @@
-name: package
+name: package-unixnu
 
 # scripts/package.sh of this repository on a macOS runner, with UniXNU, NativeMetal
 # and uefi-sheng checkouts beside it. Works zero-config on forks: uses public default
