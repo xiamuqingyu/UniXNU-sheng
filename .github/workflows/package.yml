@@ -174,7 +174,8 @@ jobs:
 
       - uses: actions/checkout@v4
         with:
-          repository: UniXNU/UniXNU
+          # fork build: read the UniXNU core branch that carries the per-user keybag passcode support
+          repository: xiamuqingyu/UniXNU
           ref: ${{ steps.refs.outputs.unixnu_ref }}
           path: UniXNU
           submodules: recursive
