@@ -370,7 +370,8 @@ ramdisk_max_bytes = 199229440
 "fingerprint" = true
 # The macOS seed keeps the Data template's owners, so it is made as root (runtime.py prints the command).
 "data_seed_tool" = "scripts/make-macos-data-seed.py"
-"skip_setup" = false
+"skip_setup" = true
+# Seeded lab account (unixnu) with auto-login; accounts can then be managed with macos-local-user.sh.
 # The persistent Data store sits below the 1 GiB log reserve at the end of userdata and must clear the root image
 # (16.4 GiB with OS, SystemOS, App and their .vroot tables). 215 GiB overlapped it by 36 MiB; 210 GiB leaves 5 GiB.
 "data_gib" = 210
