@@ -1,0 +1,40 @@
+name: fetch-fp-ta
+
+# One-off helper: download the pinned sheng fastboot archive on a fast runner,
+# run the current main firmware extractor, and publish only the two fingerprint
+# TAs (keymint.mbn, fpcsheng.mbn). No build and no device change happens here.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: UniXNU/UniXNU-sheng
+          ref: main
+          path: device
+          submodules: false
+
+      - name: Download firmware archive and extract fingerprint TAs
+        working-directory: device
+        run: |
+          python3 scripts/download-sheng-firmware.py --connections 32
+          python3 scripts/extract-sheng-firmware.py --delete-archive
+          ls -l .cache/firmware/qcom/sm8550/sheng/
+
+      - name: Upload fingerprint TAs
+        uses: actions/upload-artifact@v4
+        with:
+          name: fingerprint-tas
+          path: |
+            device/.cache/firmware/qcom/sm8550/sheng/keymint.mbn
+            device/.cache/firmware/qcom/sm8550/sheng/fpcsheng.mbn
+          if-no-files-found: error
+          retention-days: 3
